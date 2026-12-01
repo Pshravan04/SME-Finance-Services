@@ -357,18 +357,22 @@ p{color:var(--text)}
 @media(max-width:768px){.sticky-cta{display:block}body{padding-bottom:68px}}
 
 /* Consultation Popup Modal */
-.modal-backdrop{position:fixed;inset:0;background:rgba(11,20,55,.72);backdrop-filter:blur(6px);z-index:90;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal-backdrop{position:fixed;inset:0;background:rgba(11,20,55,.76);backdrop-filter:blur(6px);z-index:90;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto;scrollbar-width:none}
+.modal-backdrop::-webkit-scrollbar{display:none}
 .modal-backdrop.open{display:flex}
-.modal-dialog{width:100%;max-width:490px;background:#fff;border-radius:22px;padding:24px 26px 22px;position:relative;box-shadow:var(--shadow-lg);margin:auto;overflow:hidden;animation:modalIn .22s var(--ease)}
-.modal-dialog .form-title{font-size:22px;padding-right:36px}
-.modal-dialog .form-sub{font-size:13px;margin-bottom:10px}
-.modal-dialog .form-perks{padding:8px 12px;margin-bottom:12px}
-.modal-dialog .form-group{margin-bottom:11px}
-.modal-dialog .form-group input,.modal-dialog .form-group select{padding:10px 14px;font-size:14.5px}
-.modal-dialog .form-micro{margin-top:10px;text-align:center}
+.modal-dialog{width:100%;max-width:520px;background:#fff;border-radius:22px;padding:0;position:relative;box-shadow:var(--shadow-lg);margin:auto;overflow:hidden;animation:modalIn .22s var(--ease)}
+.modal-head{background:linear-gradient(135deg,#0b1437 0%,#1e3a8a 100%);color:#fff;padding:22px 26px 18px;position:relative}
+.modal-head .modal-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fbbf24;margin-bottom:6px}
+.modal-head .form-title{color:#fff;font-family:'Fraunces',serif;font-size:23px;font-weight:600;margin-bottom:4px;padding-right:36px;line-height:1.18}
+.modal-head .form-sub{color:#cbd5e1;font-size:13px;margin:0}
+.modal-body{padding:18px 26px 22px}
+.modal-body .form-perks{padding:9px 12px;margin-bottom:14px;background:#f8fafc;border-color:#e2e8f0}
+.modal-body .form-group{margin-bottom:12px}
+.modal-body .form-group input,.modal-body .form-group select{padding:11px 14px;font-size:14.5px}
+.modal-body .form-micro{margin-top:10px;text-align:center}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--bg-alt);color:var(--text);display:grid;place-items:center;font-size:20px;line-height:1;transition:background .2s,transform .2s}
-.modal-close:hover{background:var(--border);transform:scale(1.06)}
+.modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1;transition:background .2s,transform .2s}
+.modal-close:hover{background:rgba(255,255,255,.26);transform:scale(1.06)}
 
 /* Reveal on scroll */
 html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
@@ -395,7 +399,9 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
   .final-cta{padding:64px 0}
   .consultant-card{padding:24px 20px}
   .modal-backdrop{padding:12px}
-  .modal-dialog{padding:22px 18px;border-radius:20px}
+  .modal-dialog{border-radius:20px}
+  .modal-head{padding:18px 18px 14px}
+  .modal-body{padding:16px 18px 18px}
 }
 @media(max-width:380px){
   .sticky-cta-grid{grid-template-columns:1fr 1fr 1.4fr;gap:6px}

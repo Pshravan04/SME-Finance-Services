@@ -690,25 +690,30 @@
 <!-- Consultation Popup Modal -->
 <div class="modal-backdrop" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
   <div class="modal-dialog">
-    <button type="button" class="modal-close" id="modalClose" aria-label="Close popup">×</button>
-    <div class="form-card" style="padding:0;border:none;box-shadow:none">
+    <div class="modal-head">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close popup">×</button>
+      <div class="modal-eyebrow">● Free 1-on-1 Consultation</div>
       <h2 class="form-title" id="modalTitle">Get Free NSIC Consultation</h2>
-      <p class="form-sub">Share your details and our consultant will call you back shortly.</p>
+      <p class="form-sub">Share your details — our consultant will call you back shortly.</p>
+    </div>
+    <div class="modal-body">
       <div class="form-perks">
         <div class="form-perks-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Eligibility Check</span></div>
         <div class="form-perks-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Document Checklist</span></div>
         <div class="form-perks-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Fee Clarity</span></div>
       </div>
       <form id="modalForm" novalidate>
-        <div class="form-group">
-          <label for="m_name">Full Name</label>
-          <input id="m_name" name="name" type="text" placeholder="Enter your full name" required minlength="2" />
-          <div class="form-error">Please enter your full name (at least 2 characters).</div>
-        </div>
-        <div class="form-group">
-          <label for="m_mobile">Mobile Number</label>
-          <input id="m_mobile" name="mobile" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" autocomplete="tel" />
-          <div class="form-error">Enter a valid 10-digit Indian mobile number (starting with 6–9).</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m_name">Full Name</label>
+            <input id="m_name" name="name" type="text" placeholder="Your full name" required minlength="2" />
+            <div class="form-error">Please enter your full name (at least 2 characters).</div>
+          </div>
+          <div class="form-group">
+            <label for="m_mobile">Mobile Number</label>
+            <input id="m_mobile" name="mobile" type="tel" placeholder="10-digit mobile" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" autocomplete="tel" />
+            <div class="form-error">Enter a valid 10-digit Indian mobile number (starting with 6–9).</div>
+          </div>
         </div>
         <div class="form-group">
           <label for="m_email">Email Address</label>
