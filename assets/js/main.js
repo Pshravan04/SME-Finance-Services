@@ -1,10 +1,14 @@
 (function(){
   // Form validation & submission with WhatsApp prefill fallback
+  function isValidMobile(val){
+    return /^[6-9][0-9]{9}$/.test(val) && !/^(\d)\1{9}$/.test(val);
+  }
+
   function validateForm(form){
     let firstInvalid = null;
     form.querySelectorAll('.form-group').forEach(g => g.classList.remove('error'));
     form.querySelectorAll('input,select').forEach(el => {
-      const valid = el.name === 'mobile' ? /^[0-9]{10}$/.test(el.value.trim()) : el.checkValidity();
+      const valid = el.name === 'mobile' ? isValidMobile(el.value.trim()) : el.checkValidity();
       if(!valid){
         el.closest('.form-group').classList.add('error');
         if(!firstInvalid) firstInvalid = el;
@@ -17,6 +21,13 @@
   function handleForm(formId, successId){
     const form = document.getElementById(formId);
     if(!form) return;
+    const mobileInput = form.querySelector('input[name="mobile"]');
+    if(mobileInput){
+      mobileInput.addEventListener('input', () => {
+        const cleaned = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+        if(mobileInput.value !== cleaned) mobileInput.value = cleaned;
+      });
+    }
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(!validateForm(form)) return;
