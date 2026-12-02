@@ -88,7 +88,8 @@
     <div class="form-card reveal" id="leadForm">
       <h2 class="form-title">Get Free NSIC Consultation</h2>
       <p class="form-sub">Fill in your details for a 1-on-1 callback from our consultant.</p>
-      <form id="heroForm" novalidate>
+      <form id="heroForm" action="send.php" method="post" novalidate>
+        <input type="hidden" name="form_source" value="Hero lead form" />
         <div class="form-group">
           <label for="h_name">Full Name</label>
           <input id="h_name" name="name" type="text" placeholder="Enter your full name" required minlength="2" />
@@ -557,7 +558,8 @@
       <div class="form-card reveal" id="finalFormCard">
         <h3 class="form-title">Get Free NSIC Consultation</h3>
         <p class="form-sub">No obligation · Free initial consultation</p>
-        <form id="finalForm" novalidate>
+        <form id="finalForm" action="send.php" method="post" novalidate>
+          <input type="hidden" name="form_source" value="Final CTA form" />
           <div class="form-group">
             <label for="f_name">Full Name</label>
             <input id="f_name" name="name" type="text" placeholder="Enter your full name" required minlength="2" />
@@ -712,7 +714,8 @@
       <p class="form-sub">Share your details — our consultant will call you back shortly.</p>
     </div>
     <div class="modal-body">
-      <form id="modalForm" novalidate>
+      <form id="modalForm" action="send.php" method="post" novalidate>
+        <input type="hidden" name="form_source" value="Consultation popup" />
         <div class="form-row">
           <div class="form-group">
             <label for="m_name">Full Name</label>

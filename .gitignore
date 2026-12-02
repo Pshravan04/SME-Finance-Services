@@ -1,0 +1,9 @@
+# Local/server secrets and logs
+lead-config.php
+debug-log.txt
+leads.log
+logs/
+
+# OS / editor files
+.DS_Store
+Thumbs.db

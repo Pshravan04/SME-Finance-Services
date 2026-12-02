@@ -18,6 +18,22 @@
     return true;
   }
 
+  function showSendError(form, message){
+    clearSendError(form);
+    const el = document.createElement('p');
+    el.className = 'form-send-error';
+    el.setAttribute('role', 'alert');
+    el.textContent = message;
+    const submit = form.querySelector('button[type="submit"]');
+    if(submit) submit.insertAdjacentElement('beforebegin', el);
+    else form.appendChild(el);
+  }
+
+  function clearSendError(form){
+    const el = form.querySelector('.form-send-error');
+    if(el) el.remove();
+  }
+
   function handleForm(formId, successId){
     const form = document.getElementById(formId);
     if(!form) return;
@@ -28,26 +44,66 @@
         if(mobileInput.value !== cleaned) mobileInput.value = cleaned;
       });
     }
-    form.addEventListener('submit', function(e){
+    form.addEventListener('submit', async function(e){
       e.preventDefault();
       if(!validateForm(form)) return;
+
       const data = {};
-      new FormData(form).forEach((v, k) => { data[k] = v.trim(); });
-      if(window.dataLayer){ window.dataLayer.push({event:'lead_submit', form:formId, ...data}); }
-      form.style.display = 'none';
-      const successEl = document.getElementById(successId);
-      if(successEl){
-        const waLink = successEl.querySelector('.wa-confirm-link');
-        if(waLink){
-          const msg = `Hi, I am ${data.name} (${data.businessType}, ${data.state}). Mobile: ${data.mobile}, Email: ${data.email}. Looking for NSIC registration assistance.`;
-          waLink.href = `https://wa.me/919820253034?text=${encodeURIComponent(msg)}`;
+      new FormData(form).forEach((v, k) => { data[k] = String(v).trim(); });
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtn = submitBtn ? submitBtn.innerHTML : '';
+      let failureMessage = '';
+      clearSendError(form);
+      if(submitBtn){
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+
+      try {
+        const response = await fetch(form.getAttribute('action') || 'send.php', {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        let result = {};
+        try { result = await response.json(); } catch(parseError) { result = {}; }
+        if(!response.ok || result.ok !== true){
+          failureMessage = result.error || '';
+          throw new Error(failureMessage || 'Submission failed');
         }
-        successEl.classList.add('show');
+
+        if(window.dataLayer){ window.dataLayer.push({event:'lead_submit', form:formId, ...data}); }
+        form.style.display = 'none';
+        const successEl = document.getElementById(successId);
+        if(successEl){
+          const waLink = successEl.querySelector('.wa-confirm-link');
+          if(waLink){
+            const msg = `Hi, I am ${data.name} (${data.businessType}, ${data.state}). Mobile: ${data.mobile}, Email: ${data.email}. Looking for NSIC registration assistance.`;
+            waLink.href = `https://wa.me/919820253034?text=${encodeURIComponent(msg)}`;
+          }
+          successEl.classList.add('show');
+        }
+      } catch(err) {
+        showSendError(form, failureMessage || 'Sorry, we could not send your request. Please try again or WhatsApp us.');
+      } finally {
+        if(submitBtn){
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtn;
+        }
       }
     });
     form.querySelectorAll('input,select').forEach(el => {
-      el.addEventListener('input', () => el.closest('.form-group').classList.remove('error'));
-      el.addEventListener('change', () => el.closest('.form-group').classList.remove('error'));
+      el.addEventListener('input', () => {
+        const group = el.closest('.form-group');
+        if(group) group.classList.remove('error');
+        clearSendError(form);
+      });
+      el.addEventListener('change', () => {
+        const group = el.closest('.form-group');
+        if(group) group.classList.remove('error');
+        clearSendError(form);
+      });
     });
   }
 
