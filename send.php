@@ -194,7 +194,8 @@ $recipients = array_values(array_filter(array_map('trim', $recipients), static f
 }));
 if (!$recipients) {
     $recipients = [
-        'salesconnect.teambb@gmail.com',
+        'smefinance.manish@gmail.com',
+        'tgmshravan@gmail.com',
         'thegrowthmonks@gmail.com',
     ];
 }

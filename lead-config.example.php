@@ -17,7 +17,8 @@ return [
 
     // Who receives the lead notifications
     'recipients'  => [
-        'salesconnect.teambb@gmail.com',
+        'smefinance.manish@gmail.com',
+        'tgmshravan@gmail.com',
         'thegrowthmonks@gmail.com',
     ],
 
