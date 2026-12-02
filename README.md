@@ -49,6 +49,16 @@ or set `LEAD_WEBHOOK_URL` in the server environment.
 
 Row 1 of the sheet is treated as headers and matched by name, so column order does not matter. If row 1 is empty, the script writes headers automatically. Each submission is appended once, and email delivery still happens independently.
 
+If the `/exec` URL returns **HTTP 403 “You need access”**, the deployment is not public. Fix it in the Apps Script editor:
+
+1. **Deploy → Manage deployments**.
+2. Select the active deployment and click the pencil (edit) icon.
+3. Set **Version → New version**.
+4. Set **Execute as → Me** and **Who has access → Anyone**.
+5. Click **Deploy** and use the same `/exec` URL.
+
+If “Anyone” is not offered, the Google account is a Workspace account whose admin blocks public web apps; deploy from a personal Gmail account instead.
+
 ### Hosting note
 
 `send.php` requires PHP hosting. A static host such as GitHub Pages cannot process form submissions; the page must be served from a PHP-capable server (cPanel, shared hosting, VPS, etc.).
