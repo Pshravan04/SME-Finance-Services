@@ -28,6 +28,27 @@ Alternatively, set these environment variables on the server:
 - If the library is removed, `send.php` falls back to PHP `mail()`.
 - Configure the SMTP account in `lead-config.php` for Gmail delivery.
 
+### Google Sheets
+
+Leads can also be appended to a Google Sheet. The Google Sheets edit link is not a webhook, so use the bundled Apps Script:
+
+1. Open the target sheet, then **Extensions → Apps Script**.
+2. Paste the contents of `google-apps-script.gs` into the editor and save.
+3. Set `CONFIG.sheetName` to the exact tab name (default `Sheet1`).
+4. **Deploy → New deployment → Web app** with:
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+5. Copy the deployment `/exec` URL.
+6. Add it to `lead-config.php`:
+
+```php
+'webhook_url' => 'https://script.google.com/macros/s/XXXXXXXX/exec',
+```
+
+or set `LEAD_WEBHOOK_URL` in the server environment.
+
+Row 1 of the sheet is treated as headers and matched by name, so column order does not matter. If row 1 is empty, the script writes headers automatically. Each submission is appended once, and email delivery still happens independently.
+
 ### Hosting note
 
 `send.php` requires PHP hosting. A static host such as GitHub Pages cannot process form submissions; the page must be served from a PHP-capable server (cPanel, shared hosting, VPS, etc.).

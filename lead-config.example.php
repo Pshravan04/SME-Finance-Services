@@ -22,5 +22,7 @@ return [
     ],
 
     // Optional: Google Apps Script / Zapier webhook URL. Leave blank to disable.
+    // For Google Sheets, deploy google-apps-script.gs as a Web App and paste
+    // the /exec URL here.
     'webhook_url' => '',
 ];

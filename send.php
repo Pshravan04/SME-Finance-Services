@@ -230,7 +230,9 @@ if ($webhookUrl !== '' && function_exists('curl_init')) {
     curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
     curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 8);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+    curl_setopt($ch, CURLOPT_MAXREDIRS, 3);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 12);
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
     $webhookResponse = curl_exec($ch);
     $webhookStatus = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -238,6 +240,17 @@ if ($webhookUrl !== '' && function_exists('curl_init')) {
     curl_close($ch);
 
     $webhookOk = $webhookResponse !== false && $webhookStatus >= 200 && $webhookStatus < 300;
+
+    // Apps Script and similar endpoints still return HTTP 200 when the script
+    // itself fails, so look for an explicit {"ok":false} in the response body.
+    if ($webhookOk && is_string($webhookResponse) && $webhookResponse !== '') {
+        $decoded = json_decode($webhookResponse, true);
+        if (is_array($decoded) && array_key_exists('ok', $decoded) && $decoded['ok'] === false) {
+            $webhookOk = false;
+            $webhookError = 'Webhook rejected the lead: ' . ($decoded['error'] ?? 'unknown error');
+        }
+    }
+
     if (!$webhookOk) {
         error_log('Lead webhook failed: ' . ($webhookError !== '' ? $webhookError : 'HTTP ' . $webhookStatus));
     }
